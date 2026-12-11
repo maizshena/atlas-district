@@ -1,3 +1,4 @@
+{{-- resources/views/components/events/update-notice.blade.php pengumuman event publik --}}
 @props(['notice'])
 
 <aside class="border-t border-border-token bg-surface-1 px-5 py-4 sm:px-7" aria-label="Pengumuman event">

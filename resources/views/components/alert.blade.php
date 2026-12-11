@@ -9,7 +9,7 @@
             $messages->push(['type' => $type, 'text' => session($key)]);
         }
     }
-    if ($errors->any()) {
+    if (isset($errors) && $errors->any()) {
         foreach ($errors->all() as $message) {
             $messages->push(['type' => 'error', 'text' => $message]);
         }

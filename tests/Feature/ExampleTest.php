@@ -18,4 +18,15 @@ class ExampleTest extends TestCase
 
         $response->assertStatus(200);
     }
+
+    public function test_unknown_url_renders_the_not_found_page(): void
+    {
+        $this->get('/halaman-tidak-ada')
+            ->assertNotFound()
+            ->assertSee('404')
+            ->assertSee('Halaman tidak ditemukan')
+            ->assertDontSee('{code}')
+            ->assertDontSee('{title}')
+            ->assertDontSee('{desc}');
+    }
 }

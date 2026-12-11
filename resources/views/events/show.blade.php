@@ -1,4 +1,4 @@
-{{-- resources/views/events/show.blade.php halaman detail event tersusun dari komponen --}}
+{{-- resources/views/events/show.blade.php halaman detail event publik --}}
 @extends('layouts.guest', ['title' => $event->title])
 
 @section('content')
@@ -16,10 +16,6 @@
     <x-back-link :href="route('events.index')">Semua konser</x-back-link>
     <x-bento.grid>
         <x-events.banner :event="$event" :is-closed="$isClosed" :notice="$notice" />
-
-        <x-events.fact-tile label="Lokasi" icon="pin" :value="$event->venue->name">
-            {{ $event->venue->location }}
-        </x-events.fact-tile>
 
         <x-events.fact-tile label="Lokasi" icon="pin" :value="$event->venue->name">
             {{ $event->venue->location }}

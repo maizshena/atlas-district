@@ -16,8 +16,8 @@ class Event extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['venue_id', 'title', 'slug', 'description', 'start_date', 'end_date', 'is_closed', 'banner_url'];
-    
+    protected $fillable = ['venue_id', 'title', 'slug', 'description', 'start_date', 'end_date', 'is_closed', 'banner_url', 'rental_fee'];
+
     protected $attributes = ['status' => EventStatus::Published->value];
 
     protected function casts(): array

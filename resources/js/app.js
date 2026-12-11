@@ -125,6 +125,26 @@ Alpine.data('countUp', (target, duration = 600) => ({
     },
 }));
 
+Alpine.data('rentalEstimate', (prices, venueId, start, end) => ({
+    prices,
+    venueId: String(venueId ?? ''),
+    start,
+    end,
+    fee() {
+        if (!this.start || !this.end || !this.prices[this.venueId]) {
+            return 0;
+        }
+        const duration = new Date(this.end).getTime() - new Date(this.start).getTime();
+        if (!Number.isFinite(duration) || duration <= 0) {
+            return 0;
+        }
+        return Math.max(1, Math.ceil(duration / 86400000)) * Number(this.prices[this.venueId]);
+    },
+    formattedFee() {
+        return 'Rp ' + new Intl.NumberFormat('id-ID').format(this.fee());
+    },
+}));
+
 Alpine.data('orderForm', (categories, maxPerOrder) => ({
     quantities: Object.fromEntries(categories.map((category) => [category.id, 0])),
     prices: Object.fromEntries(categories.map((category) => [category.id, category.price])),

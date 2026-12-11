@@ -16,7 +16,7 @@ class EventService
     private const RELATIONS = ['venue', 'artists', 'ticketCategories'];
 
     private const TRACKED_FIELDS = ['title', 'slug', 'description', 'banner_url', 'venue_id', 'start_date', 'end_date', 'is_closed'];
-    
+
     private const SILENT_FIELDS = ['slug', 'is_closed'];
 
     public function __construct(
@@ -27,13 +27,6 @@ class EventService
 
     public function store(array $data, ?User $creator = null): Event
     {
-        $venue = Venue::query()->findOrFail($data['venue_id']);
-        $start = Carbon::parse($data['start_date']);
-        $end = Carbon::parse($data['end_date']);
-
-        $this->venueRental->assertAvailable($venue, $start, $end);
-        $data['rental_fee'] = $this->venueRental->calculateFee($venue, $start, $end);
-
         $artistIds = $data['artist_ids'] ?? null;
         unset($data['artist_ids']);
 
@@ -47,6 +40,13 @@ class EventService
             : ['status' => EventStatus::Published];
 
         return DB::transaction(function () use ($data, $artistIds, $ownership): Event {
+            $venue = Venue::query()->whereKey($data['venue_id'])->lockForUpdate()->firstOrFail();
+            $start = Carbon::parse($data['start_date']);
+            $end = Carbon::parse($data['end_date']);
+
+            $this->venueRental->assertAvailable($venue, $start, $end);
+            $data['rental_fee'] = $this->venueRental->calculateFee($venue, $start, $end);
+
             $event = (new Event($data))->forceFill($ownership);
             $event->save();
 
@@ -64,13 +64,6 @@ class EventService
         $startDate = $data['start_date'] ?? $event->start_date;
         $endDate = $data['end_date'] ?? $event->end_date;
 
-        $venue = Venue::query()->findOrFail($venueId);
-        $start = Carbon::parse($startDate);
-        $end = Carbon::parse($endDate);
-
-        $this->venueRental->assertAvailable($venue, $start, $end, $event->id);
-        $data['rental_fee'] = $this->venueRental->calculateFee($venue, $start, $end);
-
         $artistIds = array_key_exists('artist_ids', $data) ? $data['artist_ids'] : null;
         unset($data['artist_ids']);
 
@@ -80,7 +73,14 @@ class EventService
         }
         unset($data['banner']);
 
-        $changes = DB::transaction(function () use ($event, $data, $artistIds, $actor): array {
+        $changes = DB::transaction(function () use ($event, $data, $artistIds, $actor, $venueId, $startDate, $endDate): array {
+            $venue = Venue::query()->whereKey($venueId)->lockForUpdate()->firstOrFail();
+            $start = Carbon::parse($startDate);
+            $end = Carbon::parse($endDate);
+
+            $this->venueRental->assertAvailable($venue, $start, $end, $event->id);
+            $data['rental_fee'] = $this->venueRental->calculateFee($venue, $start, $end);
+
             $beforeArtists = $artistIds === null ? [] : $this->artistIds($event);
 
             $event->fill($data);

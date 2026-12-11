@@ -15,6 +15,11 @@
     </x-bento.page-header>
 
     <x-bento.grid class="mb-6">
+        @if (auth()->user()->isAdmin())
+            <x-bento.tile span="2x1">
+                <x-bento.stat label="Biaya sewa venue" :value="\App\Support\Formatters::rupiah($event->rental_fee)" hint="Dihitung dari tarif harian venue" icon="pin" />
+            </x-bento.tile>
+        @endif
         <x-bento.tile span="2x1">
             <x-bento.stat label="Kategori tiket" :value="number_format($event->ticketCategories->count(), 0, ',', '.')" hint="Jenis tiket aktif" icon="ticket" />
         </x-bento.tile>

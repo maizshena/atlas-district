@@ -27,22 +27,22 @@
         @else
             <x-input label="Slug" name="slug" :value="$event->slug" required />
 
-            <x-select name="venue_id" label="Venue" required>
-                <option value="">Pilih venue</option>
-                @foreach ($venues as $venue)
-                    <option value="{{ $venue->id }}" @selected((int) old('venue_id', $event->venue_id) === $venue->id)>{{ $venue->name }} · {{ $venue->location }}</option>
-                @endforeach
-            </x-select>
+                <div x-data="rentalEstimate(@js($venues->mapWithKeys(fn ($venue) => [$venue->id => (float) $venue->rental_price_per_day])), @js(old('venue_id', $event->venue_id)), @js($toLocal(old('start_date', $event->start_date))), @js($toLocal(old('end_date', $event->end_date))))">
+                <x-select name="venue_id" label="Venue" required x-model="venueId">
+                    <option value="">Pilih venue</option>
+                    @foreach ($venues as $venue)
+                        <option value="{{ $venue->id }}">{{ $venue->name }} · {{ $venue->location }} · {{ \App\Support\Formatters::rupiah($venue->rental_price_per_day) }}/hari</option>
+                    @endforeach
+                </x-select>
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <x-input label="Mulai (WIB)" name="start_date" type="datetime-local" :value="$toLocal(old('start_date', $event->start_date))" x-model="start" required />
+                    <x-input label="Selesai (WIB)" name="end_date" type="datetime-local" :value="$toLocal(old('end_date', $event->end_date))" x-model="end" required />
+                </div>
+                <p class="text-caption text-gray">Estimasi sewa: <span class="num text-white" x-text="formattedFee()">Rp 0</span></p>
+            </div>
         @endif
 
         <x-textarea label="Deskripsi" name="description" rows="5" required>{{ $event->description }}</x-textarea>
-
-        @unless ($infoOnly)
-            <div class="grid gap-5 sm:grid-cols-2">
-                <x-input label="Mulai (WIB)" name="start_date" type="datetime-local" :value="$toLocal(old('start_date', $event->start_date))" required />
-                <x-input label="Selesai (WIB)" name="end_date" type="datetime-local" :value="$toLocal(old('end_date', $event->end_date))" required />
-            </div>
-        @endunless
 
         <x-admin.file-field label="Banner event" name="banner" :preview="$event->banner_url" preview-alt="Banner event" hint="Rasio 16:9, JPG/PNG/WEBP maks 5 MB." />
 

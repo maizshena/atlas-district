@@ -15,7 +15,8 @@
         <x-textarea label="Lokasi" name="location" rows="3" required>{{ $venue->location }}</x-textarea>
         <div class="grid gap-5 sm:grid-cols-2">
             <x-input label="Kapasitas" name="capacity" type="number" min="1" :value="$venue->capacity" required />
-            </div>
+            <x-input label="Harga sewa per hari (Rp)" name="rental_price_per_day" type="number" min="0" step="1000" :value="$venue->rental_price_per_day" required />
+        </div>
         <x-admin.file-field label="Gambar venue" name="image" :preview="$venue->image_url" preview-alt="Gambar venue" />
 
     </x-admin.form-tile>

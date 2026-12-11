@@ -10,6 +10,7 @@ use App\Models\Event;
 use App\Models\TicketCategory;
 use App\Services\TicketCategoryService;
 use App\Support\ApiResponse;
+use Dedoc\Scramble\Attributes\Response;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -17,6 +18,7 @@ use Illuminate\Http\Request;
 // ticket category catalog and admin writes
 class TicketCategoryController extends Controller
 {
+    #[Response(type: 'array{status: string, message: string, data: array{items: array<int, array{id: int, event_id: int, category_name: string, price: string, quota: int, sold: int, event: array<string, mixed>}>, meta: array{current_page: int, last_page: int, per_page: int, total: int, from: int|null, to: int|null}}, errors: null}')]
     public function index(Request $request): JsonResponse
     {
         $categories = TicketCategory::query()

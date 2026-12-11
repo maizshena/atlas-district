@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Services\AuthService;
 use App\Services\OtpService;
 use App\Support\ApiResponse;
+use Dedoc\Scramble\Attributes\Response;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -46,12 +47,14 @@ class AuthController extends Controller
         return ApiResponse::success('Jika akun memerlukan verifikasi, kode baru sudah dikirim.');
     }
 
+    #[Response(type: 'array{status: string, message: string, data: array{token: string, user: array{id: int, name: string, email: string, role: string, is_verified: bool}}, errors: null}')]
     public function login(LoginRequest $request, AuthService $auth): JsonResponse
     {
         $user = $auth->attempt($request->validated('email'), $request->validated('password'));
+        $token = $user->createToken($request->validated('device_name') ?? 'mobile')->plainTextToken;
 
         return ApiResponse::success('Login berhasil.', [
-            'token' => $user->createToken('api')->plainTextToken,
+            'token' => (string) $token,
             'user' => [
                 'id' => $user->id,
                 'name' => $user->name,

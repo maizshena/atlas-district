@@ -8,6 +8,7 @@ use App\Http\Requests\Event\UpdateEventRequest;
 use App\Models\Event;
 use App\Services\EventService;
 use App\Support\ApiResponse;
+use Dedoc\Scramble\Attributes\Response;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -15,6 +16,8 @@ use Illuminate\Http\Request;
 // public event catalog by slug, admin writes by id
 class EventController extends Controller
 {
+    #[Response(type: 'array{status: string, message: string, data: array{items: array<int, array{id: int, title: string, slug: string, description: string|null, start_date: string, end_date: string, venue: array<string, mixed>, artists: array<int, array<string, mixed>>, ticket_categories: array<int, array<string, mixed>>}>, meta: array{current_page: int, last_page: int, per_page: int, total: int, from: int|null, to: int|null}}, errors: null}')]
+    #[Response(type: 'array{status: string, message: string, data: array{items: array<int, array{id: int, title: string, slug: string, description: string|null, start_date: string, end_date: string, venue: array<string, mixed>, artists: array<int, array<string, mixed>>, ticket_categories: array<int, array<string, mixed>>}>, meta: array{current_page: int, last_page: int, per_page: int, total: int, from: int|null, to: int|null}}, errors: null}')]
     public function index(Request $request): JsonResponse
     {
         $events = Event::query()
@@ -31,9 +34,22 @@ class EventController extends Controller
 
     public function show(string $slug): JsonResponse
     {
-        $event = Event::query()->with(['venue', 'artists', 'ticketCategories'])->where('slug', $slug)->firstOrFail();
+        $event = Event::query()->published()->with(['venue', 'artists', 'ticketCategories'])->where('slug', $slug)->firstOrFail();
+        $event->setRelation('active_notice', $event->activeNotice());
 
         return ApiResponse::success('Detail event.', $event);
+    }
+
+    #[Response(type: 'array{status: string, message: string, data: array{items: array<int, array{id: int, title: string, slug: string, description: string|null, start_date: string, end_date: string, venue: array<string, mixed>, artists: array<int, array<string, mixed>>, ticket_categories: array<int, array<string, mixed>>}>, meta: array{current_page: int, last_page: int, per_page: int, total: int, from: int|null, to: int|null}}, errors: null}')]
+    public function organizerIndex(Request $request): JsonResponse
+    {
+        $events = Event::query()
+            ->visibleTo($request->user())
+            ->with(['venue', 'artists', 'ticketCategories'])
+            ->orderByDesc('start_date')
+            ->paginate(min($request->integer('per_page', 15), 100));
+
+        return ApiResponse::success('Daftar event organizer.', ApiResponse::paginated($events));
     }
 
     public function showById(Event $event): JsonResponse

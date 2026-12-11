@@ -8,12 +8,14 @@ use App\Http\Requests\Artist\UpdateArtistRequest;
 use App\Models\Artist;
 use App\Services\ArtistService;
 use App\Support\ApiResponse;
+use Dedoc\Scramble\Attributes\Response;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 // artist catalog and admin writes, thin controller over ArtistService
 class ArtistController extends Controller
 {
+    #[Response(type: 'array{status: string, message: string, data: array{items: array<int, array{id: int, name: string, bio: string|null, photo_url: string|null}>, meta: array{current_page: int, last_page: int, per_page: int, total: int, from: int|null, to: int|null}}, errors: null}')]
     public function index(Request $request): JsonResponse
     {
         $artists = Artist::query()

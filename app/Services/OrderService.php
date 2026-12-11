@@ -41,6 +41,41 @@ class OrderService
         throw new RuntimeException('Unable to create order number.');
     }
 
+    public function createIdempotently(User $user, array $items, string $key): Order
+    {
+        $requestHash = hash('sha256', json_encode($this->normalizeItems($items), JSON_THROW_ON_ERROR));
+
+        return DB::transaction(function () use ($user, $items, $key, $requestHash): Order {
+            User::query()->whereKey($user->id)->lockForUpdate()->firstOrFail();
+            $record = DB::table('order_idempotency_keys')->where('user_id', $user->id)->where('key', $key)->lockForUpdate()->first();
+
+            if ($record !== null) {
+                if (! hash_equals($record->request_hash, $requestHash)) {
+                    throw ValidationException::withMessages(['idempotency_key' => ['Idempotency-Key sudah dipakai dengan payload berbeda.']]);
+                }
+
+                if ($record->order_id === null) {
+                    throw ValidationException::withMessages(['idempotency_key' => ['Permintaan sebelumnya belum menghasilkan pesanan. Coba gunakan key baru.']]);
+                }
+
+                return Order::query()->with('items.ticketCategory.event')->findOrFail($record->order_id);
+            }
+
+            $recordId = DB::table('order_idempotency_keys')->insertGetId([
+                'user_id' => $user->id,
+                'key' => $key,
+                'request_hash' => $requestHash,
+                'order_id' => null,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+            $order = $this->create($user, $items);
+            DB::table('order_idempotency_keys')->where('id', $recordId)->update(['order_id' => $order->id, 'updated_at' => now()]);
+
+            return $order;
+        }, 3);
+    }
+
     public function cancel(Order $order): bool
     {
         return DB::transaction(function () use ($order): bool {

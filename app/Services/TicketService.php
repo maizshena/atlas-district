@@ -15,7 +15,7 @@ class TicketService
     /**
      * Validate a ticket at the gate of a specific event and mark it used.
      *
-     * @return array{result: string, used_at?: mixed, ticket?: Ticket, event?: string}
+     * @return array{result: 'not_found'}|array{result: 'wrong_event', event: string, gate_event: string}|array{result: 'used', used_at: string|null, used_at_iso: string|null}|array{result: 'valid', ticket: Ticket}
      */
     public function validate(string $code, Event $gateEvent): array
     {

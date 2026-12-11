@@ -40,7 +40,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 return response()->json([
                     'status' => 'error',
                     'message' => 'validation failed',
-                    'data' => $e->errors(),
+                    'data' => null,
+                    'errors' => $e->errors(),
                 ], 422);
             }
         });
@@ -51,6 +52,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     'status' => 'error',
                     'message' => 'unauthenticated',
                     'data' => null,
+                    'errors' => null,
                 ], 401);
             }
         });
@@ -61,6 +63,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     'status' => 'error',
                     'message' => 'forbidden',
                     'data' => null,
+                    'errors' => null,
                 ], 403);
             }
         });
@@ -71,6 +74,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     'status' => 'error',
                     'message' => 'resource not found',
                     'data' => null,
+                    'errors' => null,
                 ], 404);
             }
         });
@@ -87,6 +91,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 'status' => 'error',
                 'message' => $expose ? ($e->getMessage() ?: 'request failed') : 'server error',
                 'data' => null,
+                'errors' => null,
             ], $status);
         });
     })

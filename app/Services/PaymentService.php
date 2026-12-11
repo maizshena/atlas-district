@@ -69,6 +69,7 @@ class PaymentService
                 return Ticket::query()->create([
                     'order_id' => $order->id,
                     'order_item_id' => $item->id,
+                    'ticket_category_id' => $item->ticket_category_id,
                     'ticket_code' => $this->ticketCode(),
                 ]);
             } catch (UniqueConstraintViolationException $exception) {

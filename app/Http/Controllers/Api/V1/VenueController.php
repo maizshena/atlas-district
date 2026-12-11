@@ -8,12 +8,14 @@ use App\Http\Requests\Venue\UpdateVenueRequest;
 use App\Models\Venue;
 use App\Services\VenueService;
 use App\Support\ApiResponse;
+use Dedoc\Scramble\Attributes\Response;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 // venue catalog and admin writes, thin controller over VenueService
 class VenueController extends Controller
 {
+    #[Response(type: 'array{status: string, message: string, data: array{items: array<int, array{id: int, name: string, location: string, capacity: int, rental_price_per_day: string, image_url: string|null}>, meta: array{current_page: int, last_page: int, per_page: int, total: int, from: int|null, to: int|null}}, errors: null}')]
     public function index(Request $request): JsonResponse
     {
         $venues = Venue::query()

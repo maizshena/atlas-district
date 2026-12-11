@@ -8,6 +8,7 @@
     "require": {
         "php": "^8.3",
         "cloudinary/cloudinary_php": "^3.3",
+        "dedoc/scramble": "^0.13.55",
         "endroid/qr-code": "^6.2",
         "laravel/framework": "^13.17",
         "laravel/sanctum": "^4.4",

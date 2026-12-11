@@ -15,7 +15,7 @@ class VerifyOtpRequest extends FormRequest
     {
         return [
             'email' => ['required', 'email'],
-            'code' => ['required', 'digits:6'],
+            'code' => ['required', 'string', 'regex:/^[0-9]{6}$/'],
         ];
     }
 }

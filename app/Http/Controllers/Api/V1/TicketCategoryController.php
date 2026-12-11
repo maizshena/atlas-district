@@ -16,23 +16,24 @@ use Illuminate\Http\Request;
 // ticket category catalog and admin writes
 class TicketCategoryController extends Controller
 {
+
     public function index(Request $request): JsonResponse
     {
         $categories = TicketCategory::query()
             ->with('event')
+            ->whereHas('event', fn ($query) => $query->published())
             ->when($request->filled('event_id'), fn ($query) => $query->where('event_id', $request->integer('event_id')))
             ->orderBy('event_id')
             ->orderBy('price')
-            ->paginate(min($request->integer('per_page', 15), 100))
-            ->whereHas('event', fn ($query) => $query->published());
-
-        abort_unless($ticketCategory->event->status === EventStatus::Published, 404);
+            ->paginate(min($request->integer('per_page', 15), 100));
 
         return ApiResponse::success('Daftar kategori tiket.', ApiResponse::paginated($categories));
     }
 
     public function show(TicketCategory $ticketCategory): JsonResponse
     {
+        abort_unless($ticketCategory->event->status === EventStatus::Published, 404);
+
         return ApiResponse::success('Detail kategori tiket.', $ticketCategory->load('event'));
     }
 

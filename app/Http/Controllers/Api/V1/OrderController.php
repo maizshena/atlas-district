@@ -46,6 +46,7 @@ class OrderController extends Controller
         return ApiResponse::success('Daftar pesanan event organizer.', ApiResponse::paginated($orders));
     }
 
+    #[\Dedoc\Scramble\Attributes\HeaderParameter('Idempotency-Key', required: true, type: 'string')]
     public function store(StoreOrderRequest $request, OrderService $orders): JsonResponse
     {
         $key = trim((string) $request->header('Idempotency-Key'));

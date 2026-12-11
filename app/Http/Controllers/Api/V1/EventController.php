@@ -8,6 +8,7 @@ use App\Http\Requests\Event\UpdateEventRequest;
 use App\Models\Event;
 use App\Services\EventService;
 use App\Support\ApiResponse;
+use Dedoc\Scramble\Attributes\QueryParameter;
 use Dedoc\Scramble\Attributes\Response;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -16,7 +17,10 @@ use Illuminate\Http\Request;
 // public event catalog by slug, admin writes by id
 class EventController extends Controller
 {
-    #[Response(type: 'array{status: string, message: string, data: array{items: array<int, array{id: int, title: string, slug: string, description: string|null, start_date: string, end_date: string, venue: array<string, mixed>, artists: array<int, array<string, mixed>>, ticket_categories: array<int, array<string, mixed>>}>, meta: array{current_page: int, last_page: int, per_page: int, total: int, from: int|null, to: int|null}}, errors: null}')]
+    #[QueryParameter('search', type: 'string')]
+    #[QueryParameter('per_page', type: 'integer')]
+    #[QueryParameter('page', type: 'integer')]
+    #[QueryParameter('upcoming', type: 'boolean')]
     #[Response(type: 'array{status: string, message: string, data: array{items: array<int, array{id: int, title: string, slug: string, description: string|null, start_date: string, end_date: string, venue: array<string, mixed>, artists: array<int, array<string, mixed>>, ticket_categories: array<int, array<string, mixed>>}>, meta: array{current_page: int, last_page: int, per_page: int, total: int, from: int|null, to: int|null}}, errors: null}')]
     public function index(Request $request): JsonResponse
     {

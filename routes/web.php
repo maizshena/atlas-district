@@ -3,6 +3,7 @@
 use App\Http\Controllers\Web\Admin\ArtistController as AdminArtistController;
 use App\Http\Controllers\Web\Admin\DashboardController;
 use App\Http\Controllers\Web\Admin\EventController as AdminEventController;
+use App\Http\Controllers\Web\Admin\EventNoticeController as AdminEventNoticeController;
 use App\Http\Controllers\Web\Admin\EventReviewController as AdminEventReviewController;
 use App\Http\Controllers\Web\Admin\GateController;
 use App\Http\Controllers\Web\Admin\OrderController as AdminOrderController;
@@ -12,11 +13,7 @@ use App\Http\Controllers\Web\AuthController;
 use App\Http\Controllers\Web\EventController;
 use App\Http\Controllers\Web\OrderController;
 use App\Http\Controllers\Web\TicketController;
-use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Web\Admin\EventNoticeController as AdminEventNoticeController;
-
-Paginator::useTailwind();
 
 Route::get('/', [EventController::class, 'index'])->name('events.index');
 Route::get('/events/{slug}', [EventController::class, 'show'])->name('events.show');

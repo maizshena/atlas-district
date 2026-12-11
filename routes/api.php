@@ -9,7 +9,7 @@ use App\Http\Controllers\Api\V1\TicketController;
 use App\Http\Controllers\Api\V1\VenueController;
 use Illuminate\Support\Facades\Route;
 
-// public catalog, admin writes, token auth and customer orders
+// routes/api.php public catalog and authenticated api endpoints
 
 Route::get('venues', [VenueController::class, 'index']);
 Route::get('venues/{venue}', [VenueController::class, 'show'])->whereNumber('venue');

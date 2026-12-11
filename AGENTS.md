@@ -19,7 +19,7 @@ php artisan migrate --seed --force
 npm run dev                   # or: composer run dev
 ```
 
-Admin account comes from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`. Seeder refuses to run without them.
+Admin account comes from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in local `.env`. Seeder refuses to run without them. Never commit credentials.
 
 Mailpit UI: http://localhost:8025
 
@@ -49,16 +49,18 @@ Tests use SQLite in memory (`phpunit.xml`). Queue runs `sync` in tests.
 - Gate validation requires an event. A ticket from another event returns `wrong_event` and stays unused.
 - Mail is queued (`QUEUE_CONNECTION=database`). Run `php artisan queue:work` or mail never leaves.
 
-## DB snapshots
+## Database and snapshots
 
-`database/snapshots/` holds `pg_dump` output. Not tracked by git (contains password hashes).
+Local PostgreSQL runs in Docker container `concert-district-db`. Database and user: `concert_district` and `concert`; credentials come from `docker-compose.yml` and local `.env`.
+
+`database/snapshots/` holds local `pg_dump` output. Snapshots are excluded from Git and release archives.
 
 Refresh:
 ```bash
-docker exec concert-district-postgres-1 pg_dump -U concert_district -d concert_district --no-owner --no-privileges --inserts --column-inserts > database/snapshots/concert_district_data.sql
+docker exec concert-district-db pg_dump -U concert -d concert_district --no-owner --no-privileges --inserts --column-inserts > database/snapshots/concert_district_data.sql
 ```
 
-DBeaver: host `127.0.0.1`, port `5432`, db/user `concert_district`, password `secret`.
+DBeaver: host `127.0.0.1`, port `5432`, database/user `concert_district`/`concert`; use local `.env` credentials.
 
 ## Conventions
 

@@ -1,4 +1,11 @@
 *.log
+*.zip
+.env.*
+!.env.example
+.phpunit.result.cache
+/storage/logs/*
+!/storage/logs/.gitignore
+*.zip
 .DS_Store
 .env
 .env.backup

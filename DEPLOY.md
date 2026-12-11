@@ -35,7 +35,7 @@ Atur cron scheduler tiap menit:
 * * * * * cd /path/to/concert-district && php artisan schedule:run >> /dev/null 2>&1
 ```
 
-`QUEUE_CONNECTION=sync` cukup untuk mulai. Gunakan queue database dan worker terkelola jika pengiriman email memperlambat request. Pastikan worker tetap aktif setelah deploy.
+Gunakan `QUEUE_CONNECTION=database` dan jalankan worker terkelola setelah migration. Pastikan worker tetap aktif setelah deploy. Local PostgreSQL Docker memakai container `concert-district-db`, database `concert_district`, dan user `concert`; production memakai kredensial deployment sendiri.
 
 ## Session dan penyimpanan
 

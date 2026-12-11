@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\EventStatus;
+use App\Support\LikeEscaper;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,13 +11,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-// app/Models/Event.php status tayang kepemilikan organizer dan scope katalog publik
+// status tayang kepemilikan organizer dan scope katalog publik
 class Event extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['venue_id', 'name', 'slug', 'description', 'start_date', 'end_date', 'is_closed', 'banner_url'];
-
+    protected $fillable = ['venue_id', 'title', 'slug', 'description', 'start_date', 'end_date', 'is_closed', 'banner_url'];
+    
     protected $attributes = ['status' => EventStatus::Published->value];
 
     protected function casts(): array
@@ -46,7 +47,7 @@ class Event extends Model
 
     public function scopeSearch(Builder $query, ?string $term): Builder
     {
-        return $query->when(filled($term), fn (Builder $builder) => $builder->whereRaw("lower(name) like ? escape '\\'", [LikeEscaper::contains($term)]));
+        return $query->when(filled($term), fn (Builder $builder) => $builder->whereRaw("lower(title) like ? escape '\\'", [LikeEscaper::contains($term)]));
     }
 
     public function venue(): BelongsTo

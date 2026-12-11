@@ -22,6 +22,8 @@ class VenueFactory extends Factory
             'city' => fake()->city(),
             'capacity' => fake()->numberBetween(500, 50000),
             'image_url' => null,
+            'location' => fake()->streetAddress().', '.fake()->city(),
+            'rental_price_per_day' => fake()->numberBetween(5, 200) * 1000000,
         ];
     }
 }

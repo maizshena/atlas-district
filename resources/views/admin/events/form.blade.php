@@ -20,7 +20,7 @@
         :cancel="route('admin.events.index')"
         x-data="{ closed: @js((bool) old('is_closed', $event->is_closed)) }"
     >
-        <x-input label="Nama event" name="name" :value="$event->name" required />
+        <x-input label="Nama event" name="name" :value="$event->title" required />
 
         @if ($infoOnly)
             <x-admin.locked-event-info :event="$event" />

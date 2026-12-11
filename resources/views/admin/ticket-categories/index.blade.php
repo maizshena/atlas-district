@@ -1,11 +1,11 @@
-@extends('layouts.admin', ['title' => 'Kategori '.$event->name])
+@extends('layouts.admin', ['title' => 'Kategori '.$event->title])
 
 @section('content')
     <a href="{{ route('admin.events.show', $event) }}" class="mb-4 inline-flex min-h-11 items-center gap-1.5 text-caption text-gray hover:text-white">
-        <x-icon name="arrow-left" :size="16" /> {{ $event->name }}
+        <x-icon name="arrow-left" :size="16" /> {{ $event->title }}
     </a>
 
-    <x-bento.page-header eyebrow="Katalog tiket" title="Kategori tiket" :description="$event->name">
+    <x-bento.page-header eyebrow="Katalog tiket" title="Kategori tiket" :description="$event->title">
         <x-slot:actions>
             <x-button :href="route('admin.events.ticket-categories.create', $event)">Tambah kategori</x-button>
         </x-slot:actions>

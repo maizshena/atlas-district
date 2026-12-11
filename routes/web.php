@@ -14,6 +14,7 @@ use App\Http\Controllers\Web\OrderController;
 use App\Http\Controllers\Web\TicketController;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Web\Admin\EventNoticeController as AdminEventNoticeController;
 
 Paginator::useTailwind();
 

@@ -14,7 +14,7 @@
 
                 @foreach ($order->items as $item)
                     <div style="margin-top:20px;padding:16px;border:1px solid rgba(255,255,255,0.10);border-radius:16px;">
-                        <p style="margin:0;font-size:16px;font-weight:bold;color:#ffffff;">{{ $item->ticketCategory->event->name }}</p>
+                        <p style="margin:0;font-size:16px;font-weight:bold;color:#ffffff;">{{ $item->ticketCategory->event->title }}</p>
                         <p style="margin:6px 0 0;font-size:13px;color:#999999;">{{ $item->ticketCategory->event->venue->name }} &middot; {{ $item->ticketCategory->event->start_date->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</p>
                         <p style="margin:6px 0 0;font-size:13px;color:#999999;">{{ $item->ticketCategory->name }} &times; {{ $item->quantity }}</p>
                     </div>
@@ -36,7 +36,7 @@
 
             @foreach ($order->items as $item)
                 <div style="margin-top:20px;padding:16px;border:1px solid rgba(255,255,255,0.10);border-radius:16px;">
-                    <p style="margin:0;font-size:16px;font-weight:bold;color:#ffffff;">{{ $item->ticketCategory->event->name }}</p>
+                    <p style="margin:0;font-size:16px;font-weight:bold;color:#ffffff;">{{ $item->ticketCategory->event->title }}</p>
                     <x-mail.muted :top="6">{{ $item->ticketCategory->event->venue->name }} &middot; {{ \App\Support\Formatters::jakartaDateTime($item->ticketCategory->event->start_date) }}</x-mail.muted>
                     <x-mail.muted :top="6">{{ $item->ticketCategory->name }} &times; {{ $item->quantity }}</x-mail.muted>
                 </div>

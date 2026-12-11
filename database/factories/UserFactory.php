@@ -34,4 +34,9 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => ['role' => 'ADMIN', 'is_verified' => true]);
     }
+
+    public function eventOrganizer(): static
+    {
+        return $this->state(fn (array $attributes) => ['role' => 'EVENT_ORGANIZER', 'is_verified' => true]);
+    }
 }

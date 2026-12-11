@@ -18,6 +18,7 @@ class TicketCategoryFactory extends Factory
             'price' => fake()->numberBetween(100000, 2000000),
             'quota' => fake()->numberBetween(50, 500),
             'sold' => 0,
+            'category_name' => fake()->randomElement(['VIP', 'Reguler', 'Festival']),
         ];
     }
 }

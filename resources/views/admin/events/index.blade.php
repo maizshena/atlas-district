@@ -19,7 +19,7 @@
                 @foreach ($events as $event)
                     <tr class="transition hover:bg-surface-2">
                         <td class="px-4 py-3 lg:px-6">
-                            <a href="{{ route('admin.events.show', $event) }}" class="font-semibold text-white hover:underline">{{ $event->name }}</a>
+                            <a href="{{ route('admin.events.show', $event) }}" class="font-semibold text-white hover:underline">{{ $event->title }}</a>
                             <p class="text-micro text-gray">{{ $event->venue->name }}@if (auth()->user()->isAdmin() && $event->organizer) · oleh {{ $event->organizer->name }}@endif</p>
                             <x-admin.event-status-chip :event="$event" class="mt-1" />
                         </td>

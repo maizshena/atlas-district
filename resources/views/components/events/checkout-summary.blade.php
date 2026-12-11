@@ -1,4 +1,4 @@
-{{-- resources/views/components/event/checkout-summary.blade.php ringkasan total dan tombol beli tiket --}}
+{{-- resources/views/components/events/checkout-summary.blade.php ringkasan total dan tombol beli tiket --}}
 @props(['isClosed'])
 
 <div class="mt-auto border-t border-border-token pt-4">

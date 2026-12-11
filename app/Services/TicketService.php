@@ -7,6 +7,8 @@ use App\Models\Event;
 use App\Models\Ticket;
 use App\Support\Formatters;
 use Illuminate\Support\Facades\DB;
+use App\Models\Order;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class TicketService
 {

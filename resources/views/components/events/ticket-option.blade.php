@@ -1,4 +1,4 @@
-{{-- resources/views/components/event/ticket-option.blade.php baris satu kategori tiket di form pembelian --}}
+{{-- resources/views/components/events/ticket-option.blade.php baris satu kategori tiket di form pembelian --}}
 @props(['category', 'index', 'maxPerOrder', 'isClosed'])
 
 @php
@@ -13,7 +13,7 @@
             <p class="num mt-0.5 text-caption text-white">{{ \App\Support\Formatters::rupiah($category->price) }}</p>
         </div>
         @if ($remaining > 0 && ! $isClosed)
-            <x-event.quantity-stepper :category-id="$category->id" :name="$category->name" :limit="$limit" />
+            <x-events.quantity-stepper :category-id="$category->id" :name="$category->name" :limit="$limit" />
         @elseif ($remaining <= 0)
             <x-chip tone="solid-pink">Habis</x-chip>
         @else

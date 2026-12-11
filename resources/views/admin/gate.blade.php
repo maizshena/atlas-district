@@ -13,7 +13,7 @@
                         <option value="">Pilih event yang dijaga</option>
                         @foreach ($events as $event)
                             <option value="{{ $event->id }}" @selected((int) old('event_id', $selectedEventId) === $event->id)>
-                                {{ $event->name }} ({{ $event->start_date->format('d M Y') }})
+                                {{ $event->title }} ({{ $event->start_date->format('d M Y') }})
                             </option>
                         @endforeach
                     </x-select>
@@ -25,7 +25,7 @@
             </x-bento.tile>
 
             <x-bento.tile span="2x2" class="flex flex-col justify-center">
-                <span class="grid h-12 w-12 place-items-center rounded-full bg-surface-3 text-white"><x-icon name="scan" :size="22" /></span>
+                <x-bento.icon-badge icon="scan" size="lg" tone="surface" />
                 <p class="mt-3 text-heading font-semibold text-white">Cara pakai</p>
                 <ol class="mt-2 space-y-1.5 text-caption text-gray">
                     <li>1. Pilih event yang sedang dijaga.</li>
@@ -40,14 +40,14 @@
                     @php($ticket = $result['ticket'])
                     <x-bento.tile span="4x2" tone="green" as="section" role="status" class="animate-pop">
                         <div class="flex items-start gap-3">
-                            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/70 text-black"><x-icon name="check" :size="22" /></span>
+                            <x-bento.icon-badge icon="check" />
                             <div class="min-w-0">
                                 <h2 class="text-title">Tiket valid</h2>
                                 <p class="num mt-1 break-all text-heading">{{ $ticket->ticket_code }}</p>
                             </div>
                         </div>
                         <dl class="mt-4 grid gap-2 text-caption sm:grid-cols-3">
-                            <div><dt class="opacity-70">Event</dt><dd class="font-medium">{{ $ticket->orderItem->ticketCategory->event->name }}</dd></div>
+                            <div><dt class="opacity-70">Event</dt><dd class="font-medium">{{ $ticket->orderItem->ticketCategory->event->title }}</dd></div>
                             <div><dt class="opacity-70">Kategori</dt><dd class="font-medium">{{ $ticket->orderItem->ticketCategory->name }}</dd></div>
                             <div><dt class="opacity-70">Pesanan</dt><dd class="num font-medium">{{ $ticket->order->order_number }}</dd></div>
                         </dl>
@@ -56,7 +56,7 @@
                         @endif
                     </x-bento.tile>
                 @elseif ($result['result'] === 'used')
-                    <x-bento.tile span="4x2" tone="orange" as="section" role="alert">
+                        <x-bento.icon-badge icon="alert" />
                         <div class="flex items-start gap-3">
                             <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/70 text-black"><x-icon name="alert" :size="22" /></span>
                             <div>
@@ -68,8 +68,7 @@
                 @elseif ($result['result'] === 'wrong_event')
                     <x-bento.tile span="4x2" tone="pink" as="section" role="alert">
                         <div class="flex items-start gap-3">
-                            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/70 text-black"><x-icon name="cross" :size="22" /></span>
-                            <div>
+                                <x-bento.icon-badge icon="cross" />
                                 <h2 class="text-title">Tiket bukan untuk event ini</h2>
                                 <p class="mt-1 text-caption">Tiket milik <strong>{{ $result['event'] }}</strong>. Gate ini <strong>{{ $result['gate_event'] }}</strong>.</p>
                                 <p class="mt-1 text-micro">Tiket tidak ditandai terpakai.</p>

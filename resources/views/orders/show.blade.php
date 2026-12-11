@@ -38,7 +38,7 @@
                     @foreach ($order->items as $item)
                         <li class="flex justify-between gap-4 py-3.5">
                             <div class="min-w-0">
-                                <p class="text-caption font-medium text-white">{{ $item->ticketCategory->event->name }}</p>
+                                <p class="text-caption font-medium text-white">{{ $item->ticketCategory->event->title }}</p>
                                 <p class="text-micro text-gray">{{ $item->ticketCategory->name }} &middot; <span class="num">{{ $item->quantity }}</span> tiket &times; {{ Formatters::rupiah($item->unit_price) }}</p>
                             </div>
                             <p class="num whitespace-nowrap text-caption text-white">{{ Formatters::rupiah($item->unit_price * $item->quantity) }}</p>

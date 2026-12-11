@@ -3,9 +3,9 @@
 @section('content')
     <x-admin.form-tile
         :back="route('admin.events.show', $event)"
-        :back-label="$event->name"
+        :back-label="$event->title"
         :title="$category->exists ? 'Ubah kategori tiket' : 'Tambah kategori tiket'"
-        :description="$event->name"
+        :description="$event->title"
         :action="$category->exists ? route('admin.ticket-categories.update', $category) : route('admin.events.ticket-categories.store', $event)"
         :method="$category->exists ? 'PUT' : null"
         :cancel="route('admin.events.show', $event)"

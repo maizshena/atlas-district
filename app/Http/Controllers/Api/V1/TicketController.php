@@ -11,7 +11,6 @@ use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-// app/Http/Controllers/Api/V1/TicketController.php
 // ticket listing for the owner and gate validation for admins
 class TicketController extends Controller
 {
@@ -28,8 +27,7 @@ class TicketController extends Controller
 
     public function validate(ValidateTicketRequest $request, TicketService $tickets): JsonResponse
     {
-        $event = Event::query()->findOrFail($request->integer('event_id'));
-        $result = $tickets->validate($request->validated('ticket_code'), $event);
+        $event = Event::query()->visibleTo($request->user())->findOrFail($request->integer('event_id'));        $result = $tickets->validate($request->validated('ticket_code'), $event);
 
         return match ($result['result']) {
             'not_found' => ApiResponse::error('Tiket tidak ditemukan atau pesanan belum dibayar.', null, 404),

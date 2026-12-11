@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
+use App\Enums\EventStatus;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 

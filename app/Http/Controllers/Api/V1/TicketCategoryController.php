@@ -8,6 +8,7 @@ use App\Http\Requests\TicketCategory\UpdateTicketCategoryRequest;
 use App\Models\TicketCategory;
 use App\Services\TicketCategoryService;
 use App\Support\ApiResponse;
+use App\Enums\EventStatus;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 

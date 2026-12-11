@@ -40,8 +40,8 @@
             <div>
                 <p class="text-micro font-semibold uppercase tracking-wider text-gray">Event terdekat</p>
                 @if ($nearest)
-                    <p class="mt-2 text-heading font-semibold">{{ $nearest->name }}</p>
-                    <p class="mt-1 text-micro text-gray">{{ $nearest->venue->name }} &middot; {{ $nearest->venue->city }}</p>
+                    <p class="mt-2 text-heading font-semibold">{{ $nearest->title }}</p>
+                    <p class="mt-1 text-micro text-gray">{{ $nearest->venue->name }} &middot; {{ $nearest->venue->location }}</p>
                     <div class="mt-4" x-data="countdown({{ $nearest->start_date->timestamp * 1000 }})">
                         <p class="text-micro text-gray">Dimulai dalam</p>
                         <p class="num countdown-tick text-display text-white" :class="ticking ? 'opacity-70' : 'opacity-100'" x-text="label()">{{ $nearest->start_date->diffForHumans() }}</p>

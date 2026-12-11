@@ -7,6 +7,9 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\RateLimiter;
 use Tests\TestCase;
+use App\Mail\OtpMail;
+use App\Services\OtpService;
+use Illuminate\Support\Facades\Mail;
 
 class OtpRateLimitTest extends TestCase
 {

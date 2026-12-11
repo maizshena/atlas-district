@@ -28,7 +28,7 @@
                 <div class="mb-3 flex flex-wrap items-end justify-between gap-2">
                     <div>
                         <p class="text-micro text-gray">{{ $group['order']->order_number }}</p>
-                        <h2 id="grup-{{ $group['order']->id }}" class="text-title text-white">{{ $event->name }}</h2>
+                        <h2 id="grup-{{ $group['order']->id }}" class="text-title text-white">{{ $event->title }}</h2>
                     </div>
                     <p class="text-caption text-gray">{{ \App\Support\Formatters::jakartaDate($event->start_date) }} &middot; {{ $event->venue->name ?? '' }}</p>
                 </div>
@@ -73,7 +73,7 @@
                 <div class="mb-3 flex flex-wrap items-end justify-between gap-2">
                     <div>
                         <p class="text-micro text-gray">{{ $order->order_number }}</p>
-                        <h2 id="grup-{{ $order->id }}" class="text-title text-white">{{ $event->name }}</h2>
+                        <h2 id="grup-{{ $order->id }}" class="text-title text-white">{{ $event->title }}</h2>
                     </div>
                     <p class="text-caption text-gray">{{ \App\Support\Formatters::jakartaDate($event->start_date) }} &middot; {{ $event->venue->name ?? '' }}</p>
                 </div>

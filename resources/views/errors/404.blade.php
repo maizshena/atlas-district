@@ -1,5 +1,4 @@
-@extends('layouts.guest', ['title' => 'Halaman tidak ditemukan'])
-
+@extends('errors.status-page', ['code' => 403, 'title' => 'Akses ditolak', 'message' => 'Kamu tidak punya izin untuk membuka halaman ini.'])
 @section('content')
     <div class="mx-auto w-full max-w-xl py-10">
         <x-bento.tile span="2x2" tone="orange" as="section" aria-label="Kesalahan 404">

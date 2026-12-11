@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Models\Event;
+use App\Enums\EventStatus;
 use App\Models\User;
 
 // app/Policies/EventPolicy.php izin event untuk admin dan pemilik organizer

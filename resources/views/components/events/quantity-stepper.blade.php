@@ -1,4 +1,4 @@
-{{-- resources/views/components/event/quantity-stepper.blade.php kontrol jumlah tiket per kategori --}}
+{{-- resources/views/components/events/quantity-stepper.blade.php kontrol jumlah tiket per kategori --}}
 @props(['categoryId', 'name', 'limit'])
 
 <div class="flex items-center gap-1.5">

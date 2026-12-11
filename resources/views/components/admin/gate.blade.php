@@ -14,7 +14,7 @@
                         <option value="">Pilih event yang dijaga</option>
                         @foreach ($events as $event)
                             <option value="{{ $event->id }}" @selected((int) old('event_id', $selectedEventId) === $event->id)>
-                                {{ $event->name }} ({{ $event->start_date->format('d M Y') }})
+                                {{ $event->title }} ({{ $event->start_date->format('d M Y') }})
                             </option>
                         @endforeach
                     </x-select>

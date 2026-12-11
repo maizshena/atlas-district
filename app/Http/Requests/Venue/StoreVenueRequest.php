@@ -15,10 +15,9 @@ class StoreVenueRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255', 'alpha_dash', 'unique:venues,slug'],
-            'address' => ['required', 'string'],
-            'city' => ['required', 'string', 'max:255'],
+            'location' => ['required', 'string', 'max:255'],
             'capacity' => ['required', 'integer', 'min:1'],
+            'rental_price_per_day' => ['required', 'numeric', 'min:0'],
             'image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];
     }

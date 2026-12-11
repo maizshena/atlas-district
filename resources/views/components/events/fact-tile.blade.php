@@ -1,4 +1,4 @@
-{{-- resources/views/components/event/fact-tile.blade.php tile fakta singkat event dengan label ikon dan keterangan --}}
+{{-- resources/views/components/events/fact-tile.blade.php tile fakta singkat event dengan label ikon dan keterangan --}}
 @props(['label', 'icon', 'value'])
 
 <x-bento.tile span="2x1" {{ $attributes }}>

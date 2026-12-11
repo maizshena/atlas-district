@@ -9,7 +9,6 @@ use App\Http\Controllers\Api\V1\TicketController;
 use App\Http\Controllers\Api\V1\VenueController;
 use Illuminate\Support\Facades\Route;
 
-// routes/api.php
 // public catalog, admin writes, token auth and customer orders
 
 Route::get('venues', [VenueController::class, 'index']);

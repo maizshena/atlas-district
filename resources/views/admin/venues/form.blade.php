@@ -19,5 +19,7 @@
             <x-input label="Kapasitas" name="capacity" type="number" min="1" :value="$venue->capacity" required />
         </div>
         <x-admin.file-field label="Gambar venue" name="image" :preview="$venue->image_url" preview-alt="Gambar venue" />
+        <x-input label="Lokasi" name="location" :value="$venue->location" required />
+        <x-input label="Harga sewa per hari" name="rental_price_per_day" type="number" min="0" step="1000" :value="$venue->rental_price_per_day" required />
     </x-admin.form-tile>
 @endsection

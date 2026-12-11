@@ -1,4 +1,4 @@
-@extends('layouts.admin', ['title' => $event->name])
+@extends('layouts.admin', ['title' => $event->title])
 @php($canManageCategories = auth()->user()->isAdmin())
 
 @section('content')
@@ -6,7 +6,7 @@
         <x-icon name="arrow-left" :size="16" /> Event
     </a>
 
-    <x-bento.page-header :title="$event->name" :description="$event->venue->name.' · '.\App\Support\Formatters::jakartaDateTime($event->start_date)">
+    <x-bento.page-header :title="$event->title" :description="$event->venue->name.' · '.\App\Support\Formatters::jakartaDateTime($event->start_date)">
         <x-slot:actions>
             <x-admin.event-review-actions :event="$event" />
             <x-button :href="route('admin.events.edit', $event)" variant="secondary">Ubah event</x-button>

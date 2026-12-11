@@ -7,10 +7,9 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
 
-// app/Http/Requests/Event/UpdateEventRequest.php ubah event penuh untuk admin dan hanya info dan banner untuk organizer
 class UpdateEventRequest extends FormRequest
 {
-    private const ORGANIZER_FIELDS = ['name', 'description', 'banner'];
+    private const ORGANIZER_FIELDS = ['title', 'description', 'banner'];
 
     public function authorize(): bool
     {
@@ -31,7 +30,7 @@ class UpdateEventRequest extends FormRequest
 
         $rules = [
             'venue_id' => ['sometimes', 'required', 'integer', 'exists:venues,id'],
-            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'title' => ['sometimes', 'required', 'string', 'max:255'],
             'slug' => ['sometimes', 'required', 'string', 'max:255', 'alpha_dash', Rule::unique('events', 'slug')->ignore($event)],
             'description' => ['sometimes', 'required', 'string'],
             'start_date' => ['sometimes', 'required', 'date'],

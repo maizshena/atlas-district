@@ -11,6 +11,7 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
+use Throwable;
 
 // used for order creation, quota reservation, cancellation and expiry cleanup
 class OrderService
@@ -128,7 +129,7 @@ class OrderService
         foreach ($items as $item) {
             $category = $categories->get($item['ticket_category_id']);
             if ($category->quota - $category->sold < $item['quantity']) {
-                throw ValidationException::withMessages(['items' => ['Kuota tiket '.$category->name.' tidak mencukupi.']]);
+                throw ValidationException::withMessages(['items' => ['Kuota tiket '.$category->category_name.' tidak mencukupi.']]);
             }
             $total += $category->price * $item['quantity'];
         }

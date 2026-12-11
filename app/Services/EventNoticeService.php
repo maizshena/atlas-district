@@ -6,7 +6,6 @@ use App\Models\Event;
 use App\Models\EventNotice;
 use App\Models\User;
 
-// app/Services/EventNoticeService.php pengumuman manual dan otomatis di bawah banner event
 class EventNoticeService
 {
     private const AUTOMATIC_DAYS = 7;

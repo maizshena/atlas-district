@@ -20,7 +20,7 @@
         :cancel="route('admin.events.index')"
         x-data="{ closed: @js((bool) old('is_closed', $event->is_closed)) }"
     >
-        <x-input label="Nama event" name="name" :value="$event->title" required />
+        <x-input label="Nama event" name="title" :value="$event->title" required />
 
         @if ($infoOnly)
             <x-admin.locked-event-info :event="$event" />
@@ -30,7 +30,7 @@
             <x-select name="venue_id" label="Venue" required>
                 <option value="">Pilih venue</option>
                 @foreach ($venues as $venue)
-                    <option value="{{ $venue->id }}" @selected((int) old('venue_id', $event->venue_id) === $venue->id)>{{ $venue->name }} · {{ $venue->city }}</option>
+                    <option value="{{ $venue->id }}" @selected((int) old('venue_id', $event->venue_id) === $venue->id)>{{ $venue->name }} · {{ $venue->location }}</option>
                 @endforeach
             </x-select>
         @endif

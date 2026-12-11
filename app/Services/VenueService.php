@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Exceptions\ConflictException;
 use App\Models\Venue;
 
-// app/Services/VenueService.php
 // crud for venues with cloudinary image handling
 class VenueService
 {

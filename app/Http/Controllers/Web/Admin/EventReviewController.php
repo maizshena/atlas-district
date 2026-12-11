@@ -9,7 +9,6 @@ use App\Services\EventService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
 
-// app/Http/Controllers/Web/Admin/EventReviewController.php admin menayangkan atau menolak event ajuan organizer
 class EventReviewController extends Controller
 {
     public function publish(Event $event, EventService $events): RedirectResponse

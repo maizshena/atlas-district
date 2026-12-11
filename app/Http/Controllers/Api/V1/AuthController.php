@@ -14,7 +14,6 @@ use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-// app/Http/Controllers/Api/V1/AuthController.php
 // token auth for the api, delegation only
 class AuthController extends Controller
 {
@@ -57,7 +56,6 @@ class AuthController extends Controller
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
-                'role' => $user->role,
                 'role' => $user->role->value,
                 'is_verified' => $user->is_verified,
             ],

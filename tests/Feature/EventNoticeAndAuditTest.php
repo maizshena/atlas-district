@@ -27,12 +27,12 @@ class EventNoticeAndAuditTest extends TestCase
         $event = Event::factory()->create(['organizer_id' => $organizer->id, 'status' => EventStatus::Published]);
 
         $this->actingAs($organizer)->put(route('admin.events.update', $event), [
-            'name' => 'Nama Baru',
+            'title' => 'Nama Baru',
             'description' => 'Deskripsi yang sudah diperbarui',
         ])->assertRedirect();
 
         $log = EventChangeLog::query()->where('event_id', $event->id)->firstOrFail();
-        $this->assertSame('Nama Baru', $log->changes['name']['to']);
+        $this->assertSame('Nama Baru', $log->changes['title']['to']);
         $this->assertSame($organizer->id, $log->user_id);
         $this->assertTrue(EventNotice::query()->where('event_id', $event->id)->where('is_automatic', true)->exists());
 
@@ -45,7 +45,7 @@ class EventNoticeAndAuditTest extends TestCase
         $organizer = User::factory()->eventOrganizer()->create();
         $event = Event::factory()->pendingFor($organizer)->create();
 
-        $this->actingAs($organizer)->put(route('admin.events.update', $event), ['name' => 'Revisi Draft'])->assertRedirect();
+        $this->actingAs($organizer)->put(route('admin.events.update', $event), ['title' => 'Revisi Draft'])->assertRedirect();
 
         $this->assertSame(1, EventChangeLog::query()->where('event_id', $event->id)->count());
         $this->assertSame(0, EventNotice::query()->where('event_id', $event->id)->count());

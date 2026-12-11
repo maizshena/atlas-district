@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-// app/Models/EventChangeLog.php riwayat perubahan event dengan nilai lama dan baru
 class EventChangeLog extends Model
 {
     public const UPDATED_AT = null;

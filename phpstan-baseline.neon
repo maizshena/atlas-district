@@ -1,0 +1,259 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/AuthController.php
+
+		-
+			message: '#^Offset ''gate_event'' does not exist on array\{result\: ''wrong_event'', used_at\?\: mixed, ticket\?\: App\\Models\\Ticket, event\?\: string\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: app/Http/Controllers/Api/V1/TicketController.php
+
+		-
+			message: '#^Offset ''used_at_iso'' does not exist on array\{result\: ''used'', used_at\?\: mixed, ticket\?\: App\\Models\\Ticket, event\?\: string\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: app/Http/Controllers/Api/V1/TicketController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Venue\>\:\:search\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Web/Admin/VenueController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Web/TicketController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ticket_code\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Mail/TicketConfirmationMail.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Event.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\HasMany\:\:active\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Event.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/Otp.php
+
+		-
+			message: '#^Cannot call method canManageEvents\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$otp\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AuthService.php
+
+		-
+			message: '#^Relation ''otp'' is not found in App\\Models\\User model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/AuthService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$end_date\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$is_closed\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$quantity\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ticket_category_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Cannot call method isFuture\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/OtpService.php
+
+		-
+			message: '#^Parameter \#2 \$expiresAt of class App\\Mail\\OtpMail constructor expects Illuminate\\Support\\Carbon, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/OtpService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/PaymentService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$quantity\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/PaymentService.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/PaymentService.php
+
+		-
+			message: '#^Parameter \#2 \$item of method App\\Services\\PaymentService\:\:createTicket\(\) expects App\\Models\\OrderItem, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/PaymentService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/TicketService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ticketCategory\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/TicketService.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/TicketService.php
+
+		-
+			message: '#^Parameter \#1 \$value of static method App\\Support\\Formatters\:\:jakartaDateTime\(\) expects Illuminate\\Support\\Carbon\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/TicketService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/TicketService.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid type Database\\Factories\\Event\.$#'
+			identifier: class.notFound
+			count: 1
+			path: database/factories/EventFactory.php
+
+		-
+			message: '#^Type Database\\Factories\\Event in generic type Illuminate\\Database\\Eloquent\\Factories\\Factory\<Database\\Factories\\Event\> in PHPDoc tag @extends is not subtype of template type TModel of Illuminate\\Database\\Eloquent\\Model of class Illuminate\\Database\\Eloquent\\Factories\\Factory\.$#'
+			identifier: generics.notSubtype
+			count: 1
+			path: database/factories/EventFactory.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid type Database\\Factories\\Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: database/factories/OrderFactory.php
+
+		-
+			message: '#^Type Database\\Factories\\Order in generic type Illuminate\\Database\\Eloquent\\Factories\\Factory\<Database\\Factories\\Order\> in PHPDoc tag @extends is not subtype of template type TModel of Illuminate\\Database\\Eloquent\\Model of class Illuminate\\Database\\Eloquent\\Factories\\Factory\.$#'
+			identifier: generics.notSubtype
+			count: 1
+			path: database/factories/OrderFactory.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid type Database\\Factories\\OrderItem\.$#'
+			identifier: class.notFound
+			count: 1
+			path: database/factories/OrderItemFactory.php
+
+		-
+			message: '#^Type Database\\Factories\\OrderItem in generic type Illuminate\\Database\\Eloquent\\Factories\\Factory\<Database\\Factories\\OrderItem\> in PHPDoc tag @extends is not subtype of template type TModel of Illuminate\\Database\\Eloquent\\Model of class Illuminate\\Database\\Eloquent\\Factories\\Factory\.$#'
+			identifier: generics.notSubtype
+			count: 1
+			path: database/factories/OrderItemFactory.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''category_name'' \(''category_name'', ''category_name''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: database/factories/TicketCategoryFactory.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid type Database\\Factories\\TicketCategory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: database/factories/TicketCategoryFactory.php
+
+		-
+			message: '#^Type Database\\Factories\\TicketCategory in generic type Illuminate\\Database\\Eloquent\\Factories\\Factory\<Database\\Factories\\TicketCategory\> in PHPDoc tag @extends is not subtype of template type TModel of Illuminate\\Database\\Eloquent\\Model of class Illuminate\\Database\\Eloquent\\Factories\\Factory\.$#'
+			identifier: generics.notSubtype
+			count: 1
+			path: database/factories/TicketCategoryFactory.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid type Database\\Factories\\Ticket\.$#'
+			identifier: class.notFound
+			count: 1
+			path: database/factories/TicketFactory.php
+
+		-
+			message: '#^Type Database\\Factories\\Ticket in generic type Illuminate\\Database\\Eloquent\\Factories\\Factory\<Database\\Factories\\Ticket\> in PHPDoc tag @extends is not subtype of template type TModel of Illuminate\\Database\\Eloquent\\Model of class Illuminate\\Database\\Eloquent\\Factories\\Factory\.$#'
+			identifier: generics.notSubtype
+			count: 1
+			path: database/factories/TicketFactory.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 2
+			path: database/seeders/AdminUserSeeder.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: database/seeders/DatabaseSeeder.php

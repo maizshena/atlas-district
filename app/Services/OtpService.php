@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
-// app/Services/OtpService.php kode otp disimpan sebagai hash dan dibatasi jumlah percobaannya
 class OtpService
 {
     public function issue(User $user): Otp

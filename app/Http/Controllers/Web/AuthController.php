@@ -16,7 +16,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
-// app/Http/Controllers/Web/AuthController.php
 // handwritten session auth for the web ui
 class AuthController extends Controller
 {

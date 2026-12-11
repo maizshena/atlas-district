@@ -5,7 +5,6 @@ namespace App\Support;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\JsonResponse;
 
-// app/Support/ApiResponse.php
 // uniform success and error envelope for the api controllers
 class ApiResponse
 {

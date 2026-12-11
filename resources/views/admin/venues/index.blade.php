@@ -15,7 +15,7 @@
         </x-empty-state>
     @else
         <x-admin.data-tile>
-            <x-admin.table :head="[['label' => 'Venue'], ['label' => 'Kota', 'hide' => 'sm'], ['label' => 'Kapasitas', 'hide' => 'md'], ['label' => 'Event'], ['label' => 'Aksi', 'align' => 'right']]">
+            <x-admin.table :head="[['label' => 'Venue'], ['label' => 'Lokasi', 'hide' => 'sm'], ['label' => 'Kapasitas', 'hide' => 'md'], ['label' => 'Event'], ['label' => 'Aksi', 'align' => 'right']]">
                 @foreach ($venues as $venue)
                     <tr class="transition hover:bg-surface-2">
                         <td class="px-4 py-3 lg:px-6">
@@ -27,11 +27,11 @@
                                 @endif
                                 <div class="min-w-0">
                                     <p class="font-semibold text-white">{{ $venue->name }}</p>
-                                    <p class="truncate text-micro text-gray">{{ $venue->slug }}</p>
+                                    <p class="truncate text-micro text-gray">{{ $venue->location }}</p>
                                 </div>
                             </div>
                         </td>
-                        <td class="hidden px-4 py-3 text-gray sm:table-cell lg:px-6">{{ $venue->city }}</td>
+                        <td class="hidden px-4 py-3 text-gray sm:table-cell lg:px-6">{{ $venue->location }}</td>
                         <td class="hidden px-4 py-3 text-gray md:table-cell lg:px-6"><span class="num">{{ number_format($venue->capacity, 0, ',', '.') }}</span></td>
                         <td class="px-4 py-3 text-gray lg:px-6"><span class="num">{{ $venue->events_count }}</span></td>
                         <td class="px-4 py-3 lg:px-6">

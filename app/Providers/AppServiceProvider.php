@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
-// app/Providers/AppServiceProvider.php
 // registers rate limiters shared by api and web routes
 class AppServiceProvider extends ServiceProvider
 {

@@ -2,7 +2,6 @@
 
 namespace App\Enums;
 
-// app/Enums/UserRole.php peran pengguna dan helper izin dasar
 enum UserRole: string
 {
     case Customer = 'CUSTOMER';

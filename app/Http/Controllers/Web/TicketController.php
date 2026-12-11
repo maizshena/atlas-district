@@ -12,7 +12,6 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
 
-// app/Http/Controllers/Web/TicketController.php daftar tiket berpaginasi dan qr dengan etag dan cache lama
 class TicketController extends Controller
 {
     public function index(Request $request, TicketService $tickets): View

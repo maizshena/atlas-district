@@ -4,11 +4,11 @@ namespace App\Services;
 
 use App\Enums\OrderStatus;
 use App\Models\Event;
+use App\Models\Order;
 use App\Models\Ticket;
 use App\Support\Formatters;
-use Illuminate\Support\Facades\DB;
-use App\Models\Order;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
 
 class TicketService
 {
@@ -32,8 +32,8 @@ class TicketService
         if ($ticketEvent === null || $ticketEvent->id !== $gateEvent->id) {
             return [
                 'result' => 'wrong_event',
-                'event' => $ticketEvent?->name ?? 'Event tidak diketahui',
-                'gate_event' => $gateEvent->name,
+                'event' => $ticketEvent?->title ?? 'Event tidak diketahui',
+                'gate_event' => $gateEvent->title,
             ];
         }
 

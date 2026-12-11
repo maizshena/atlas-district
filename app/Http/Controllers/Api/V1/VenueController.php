@@ -11,7 +11,6 @@ use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-// app/Http/Controllers/Api/V1/VenueController.php
 // venue catalog and admin writes, thin controller over VenueService
 class VenueController extends Controller
 {

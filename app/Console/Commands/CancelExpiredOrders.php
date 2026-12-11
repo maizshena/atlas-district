@@ -5,7 +5,6 @@ namespace App\Console\Commands;
 use App\Services\OrderService;
 use Illuminate\Console\Command;
 
-// app/Console/Commands/CancelExpiredOrders.php
 // releases quota of pending orders past their expiry, scheduled every minute
 class CancelExpiredOrders extends Command
 {

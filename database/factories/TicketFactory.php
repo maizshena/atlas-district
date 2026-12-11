@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\TicketCategory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -13,9 +14,12 @@ class TicketFactory extends Factory
 {
     public function definition(): array
     {
+        $orderItem = OrderItem::factory();
+
         return [
             'order_id' => Order::factory(),
-            'order_item_id' => OrderItem::factory(),
+            'order_item_id' => $orderItem,
+            'ticket_category_id' => TicketCategory::factory(),
             'ticket_code' => $this->code(),
             'is_used' => false,
             'used_at' => null,

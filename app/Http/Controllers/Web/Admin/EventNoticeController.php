@@ -10,7 +10,6 @@ use App\Services\EventNoticeService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
 
-// app/Http/Controllers/Web/Admin/EventNoticeController.php pengumuman manual di bawah banner event
 class EventNoticeController extends Controller
 {
     public function store(StoreEventNoticeRequest $request, Event $event, EventNoticeService $notices): RedirectResponse

@@ -7,7 +7,6 @@ use App\Models\TicketCategory;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-// app/Services/TicketCategoryService.php
 // crud for ticket categories, quota never drops below sold
 class TicketCategoryService
 {

@@ -10,7 +10,6 @@ use App\Models\User;
 use App\Models\Venue;
 use App\Services\OrderService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
@@ -32,7 +31,7 @@ class EventOrganizerAccessTest extends TestCase
 
         $this->actingAs($organizer)->post(route('admin.events.store'), [
             'venue_id' => $venue->id,
-            'name' => 'Konser Uji',
+            'title' => 'Konser Uji',
             'slug' => 'konser-uji',
             'description' => 'Deskripsi konser uji',
             'start_date' => now()->addMonth()->format('Y-m-d H:i:s'),
@@ -57,7 +56,7 @@ class EventOrganizerAccessTest extends TestCase
 
         $this->actingAs($organizer)->post(route('admin.events.store'), [
             'venue_id' => Venue::factory()->create()->id,
-            'name' => 'Tanpa Artis',
+            'title' => 'Tanpa Artis',
             'slug' => 'tanpa-artis',
             'description' => 'Deskripsi',
             'start_date' => now()->addMonth()->format('Y-m-d H:i:s'),
@@ -73,7 +72,7 @@ class EventOrganizerAccessTest extends TestCase
         $originalStart = $event->start_date;
 
         $this->actingAs($organizer)->put(route('admin.events.update', $event), [
-            'name' => 'Nama Baru',
+            'title' => 'Nama Baru',
             'description' => 'Deskripsi baru',
             'venue_id' => Venue::factory()->create()->id,
             'start_date' => now()->addYear()->format('Y-m-d H:i:s'),
@@ -81,7 +80,7 @@ class EventOrganizerAccessTest extends TestCase
 
         $fresh = $event->fresh();
 
-        $this->assertSame('Nama Baru', $fresh->name);
+        $this->assertSame('Nama Baru', $fresh->title);
         $this->assertSame($originalVenueId, $fresh->venue_id);
         $this->assertTrue($fresh->start_date->equalTo($originalStart));
     }
@@ -93,7 +92,7 @@ class EventOrganizerAccessTest extends TestCase
         $event = Event::factory()->create(['organizer_id' => $owner->id]);
 
         $this->actingAs($other)->get(route('admin.events.edit', $event))->assertForbidden();
-        $this->actingAs($other)->put(route('admin.events.update', $event), ['name' => 'Bajakan'])->assertForbidden();
+        $this->actingAs($other)->put(route('admin.events.update', $event), ['title' => 'Bajakan'])->assertForbidden();
         $this->actingAs($other)->get(route('admin.events.show', $event))->assertForbidden();
     }
 
@@ -102,9 +101,12 @@ class EventOrganizerAccessTest extends TestCase
         $organizer = User::factory()->eventOrganizer()->create();
         $customer = User::factory()->create();
 
-        foreach ([route('admin.dashboard'), route('admin.venues.index'), route('admin.orders.index'), route('admin.gate')] as $url) {
+        foreach ([route('admin.dashboard'), route('admin.venues.index')] as $url) {
             $this->actingAs($organizer)->get($url)->assertForbidden();
         }
+
+        $this->actingAs($organizer)->get(route('admin.orders.index'))->assertOk();
+        $this->actingAs($organizer)->get(route('admin.gate'))->assertOk();
 
         $this->actingAs($customer)->get(route('admin.events.index'))->assertForbidden();
     }
@@ -137,6 +139,6 @@ class EventOrganizerAccessTest extends TestCase
 
     private function artist(): Artist
     {
-        return Artist::query()->create(['name' => 'Band Uji', 'slug' => 'band-uji-'.Str::lower(Str::random(5))]);
+        return Artist::query()->create(['name' => 'Band Uji']);
     }
 }

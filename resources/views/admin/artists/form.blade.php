@@ -12,7 +12,6 @@
         :cancel="route('admin.artists.index')"
     >
         <x-input label="Nama artis" name="name" :value="$artist->name" required />
-        <x-input label="Slug" name="slug" :value="$artist->slug" required />
         <x-textarea label="Bio" name="bio" rows="4">{{ $artist->bio }}</x-textarea>
         <x-admin.file-field label="Foto artis" name="photo" :preview="$artist->photo_url" preview-alt="Foto {{ $artist->name }}" />
     </x-admin.form-tile>

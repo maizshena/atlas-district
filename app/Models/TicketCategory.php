@@ -1,17 +1,19 @@
 <?php
 
-// app/Models/TicketCategory.php
 // used for ticket tier entity with remaining quota accessor
 
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TicketCategory extends Model
 {
+    use HasFactory;
+
     protected $fillable = ['event_id', 'category_name', 'price', 'quota', 'sold'];
 
     protected function casts(): array

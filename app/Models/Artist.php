@@ -1,6 +1,5 @@
 <?php
 
-// app/Models/Artist.php
 // used for artist entity and relations
 
 namespace App\Models;

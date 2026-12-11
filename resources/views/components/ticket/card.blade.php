@@ -7,7 +7,7 @@
         </div>
         <div class="min-w-0">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="text-micro font-semibold uppercase tracking-wider">{{ $ticket->orderItem->ticketCategory->name }}</p>
+                <p class="text-micro font-semibold uppercase tracking-wider">{{ $ticket->orderItem->ticketCategory->category_name }}</p>
                 @if ($ticket->is_used)
                     <x-chip tone="solid-pink"><x-icon name="cross" :size="12" /> Sudah digunakan</x-chip>
                 @else

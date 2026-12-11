@@ -8,17 +8,17 @@
 
     <x-bento.grid class="mb-6">
         @if ($featured)
-            <x-bento.tile span="4x2" :href="route('events.show', $featured->slug)" :label="'Lihat detail '.$featured->name" class="relative overflow-hidden !p-0">
+            <x-bento.tile span="4x2" :href="route('events.show', $featured->slug)" :label="'Lihat detail '.$featured->title" class="relative overflow-hidden !p-0">
                 <div class="relative h-full min-h-[320px]">
                     @if ($featured->banner_url)
-                        <img src="{{ $featured->banner_url }}" alt="Banner {{ $featured->name }}" fetchpriority="high" decoding="async" class="absolute inset-0 h-full w-full object-cover">
+                        <img src="{{ $featured->banner_url }}" alt="Banner {{ $featured->title }}" fetchpriority="high" decoding="async" class="absolute inset-0 h-full w-full object-cover">
                     @else
                         <div class="absolute inset-0 bg-linear-to-br from-orange via-pink to-surface-3"></div>
                     @endif
                     <div class="absolute inset-0 bg-linear-to-t from-black via-black/55 to-black/10" aria-hidden="true"></div>
                     <div class="relative flex h-full flex-col justify-end p-5 sm:p-7">
                         <x-chip tone="solid-orange" class="w-fit">Event unggulan</x-chip>
-                        <h1 class="mt-3 max-w-xl text-display text-white md:text-display-md">{{ $featured->name }}</h1>
+                        <h1 class="mt-3 max-w-xl text-display text-white md:text-display-md">{{ $featured->title }}</h1>
                         <p class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-white/80">
                             <span class="inline-flex items-center gap-1.5"><x-icon name="calendar" :size="15" /> {{ $featured->start_date->timezone('Asia/Jakarta')->translatedFormat('l, d F Y · H:i') }} WIB</span>
                             <span class="inline-flex items-center gap-1.5"><x-icon name="pin" :size="15" /> {{ $featured->venue->name }}</span>

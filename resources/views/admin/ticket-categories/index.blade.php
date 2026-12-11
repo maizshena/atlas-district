@@ -20,7 +20,7 @@
             <x-admin.table :head="[['label' => 'Kategori'], ['label' => 'Harga'], ['label' => 'Terjual / Kuota'], ['label' => 'Aksi', 'align' => 'right']]">
                 @foreach ($categories as $category)
                     <tr class="transition hover:bg-surface-2">
-                        <td class="px-4 py-3 font-semibold text-white lg:px-6">{{ $category->name }}</td>
+                        <td class="px-4 py-3 font-semibold text-white lg:px-6">{{ $category->category_name }}</td>
                         <td class="num px-4 py-3 text-white lg:px-6">{{ \App\Support\Formatters::rupiah($category->price) }}</td>
                         <td class="px-4 py-3 text-gray lg:px-6"><span class="num text-white">{{ $category->sold }}</span> / <span class="num">{{ $category->quota }}</span></td>
                         <td class="px-4 py-3 lg:px-6">

@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-// app/Models/EventNotice.php pengumuman singkat di bawah banner event
 class EventNotice extends Model
 {
     protected $fillable = ['event_id', 'author_id', 'message', 'is_automatic', 'expires_at'];

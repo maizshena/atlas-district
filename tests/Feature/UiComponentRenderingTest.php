@@ -38,7 +38,7 @@ class UiComponentRenderingTest extends TestCase
 
         $this->actingAs(User::factory()->create())->get(route('events.show', $event->slug))
             ->assertOk()
-            ->assertSee('Tambah tiket '.$category->name)
+            ->assertSee('Tambah tiket '.$category->category_name)
             ->assertSee('Beli tiket');
     }
 

@@ -2,11 +2,10 @@
 
 namespace App\Policies;
 
-use App\Models\Event;
 use App\Enums\EventStatus;
+use App\Models\Event;
 use App\Models\User;
 
-// app/Policies/EventPolicy.php izin event untuk admin dan pemilik organizer
 class EventPolicy
 {
     public function viewAny(User $user): bool

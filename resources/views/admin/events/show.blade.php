@@ -40,7 +40,7 @@
             <x-admin.table :head="[['label' => 'Kategori'], ['label' => 'Harga'], ['label' => 'Kuota'], ['label' => 'Terjual'], ['label' => 'Aksi', 'align' => 'right']]">
                 @foreach ($event->ticketCategories->sortBy('price') as $category)
                     <tr class="transition hover:bg-surface-2">
-                        <td class="px-4 py-3 font-semibold text-white lg:px-6">{{ $category->name }}</td>
+                        <td class="px-4 py-3 font-semibold text-white lg:px-6">{{ $category->category_name }}</td>
                         <td class="num px-4 py-3 text-white lg:px-6">{{ \App\Support\Formatters::rupiah($category->price) }}</td>
                         <td class="num px-4 py-3 text-gray lg:px-6">{{ number_format($category->quota, 0, ',', '.') }}</td>
                         <td class="px-4 py-3 lg:px-6">

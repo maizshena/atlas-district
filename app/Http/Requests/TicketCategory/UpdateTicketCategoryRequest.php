@@ -16,7 +16,7 @@ class UpdateTicketCategoryRequest extends FormRequest
     {
         return [
             'event_id' => ['sometimes', 'integer', 'exists:events,id'],
-            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'category_name' => ['sometimes', 'required', 'string', 'max:255'],
             'price' => ['sometimes', 'required', 'integer', 'min:0'],
             'quota' => ['sometimes', 'required', 'integer', 'min:1'],
         ];

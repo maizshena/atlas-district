@@ -4,7 +4,6 @@ namespace App\Support;
 
 use Illuminate\Support\Carbon;
 
-// app/Support/Formatters.php
 // shared rupiah and jakarta time formatting for views and mail
 class Formatters
 {

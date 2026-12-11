@@ -12,7 +12,6 @@ use App\Services\TicketCategoryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
-// app/Http/Controllers/Web/Admin/TicketCategoryController.php
 // ticket categories scoped to an event
 class TicketCategoryController extends Controller
 {

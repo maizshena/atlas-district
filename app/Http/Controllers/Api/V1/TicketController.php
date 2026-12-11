@@ -27,7 +27,8 @@ class TicketController extends Controller
 
     public function validate(ValidateTicketRequest $request, TicketService $tickets): JsonResponse
     {
-        $event = Event::query()->visibleTo($request->user())->findOrFail($request->integer('event_id'));        $result = $tickets->validate($request->validated('ticket_code'), $event);
+        $event = Event::query()->visibleTo($request->user())->findOrFail($request->integer('event_id'));
+        $result = $tickets->validate($request->validated('ticket_code'), $event);
 
         return match ($result['result']) {
             'not_found' => ApiResponse::error('Tiket tidak ditemukan atau pesanan belum dibayar.', null, 404),

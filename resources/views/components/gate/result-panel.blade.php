@@ -9,7 +9,7 @@
             <x-slot:footer>
                 <dl class="mt-4 grid gap-2 text-caption sm:grid-cols-3">
                     <div><dt class="opacity-70">Event</dt><dd class="font-medium">{{ $ticket->orderItem->ticketCategory->event->title }}</dd></div>
-                    <div><dt class="opacity-70">Kategori</dt><dd class="font-medium">{{ $ticket->orderItem->ticketCategory->name }}</dd></div>
+                    <div><dt class="opacity-70">Kategori</dt><dd class="font-medium">{{ $ticket->orderItem->ticketCategory->category_name }}</dd></div>
                     <div><dt class="opacity-70">Pesanan</dt><dd class="num font-medium">{{ $ticket->order->order_number }}</dd></div>
                 </dl>
                 @if ($gateEventName)

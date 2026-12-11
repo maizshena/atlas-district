@@ -12,7 +12,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-// app/Http/Controllers/Api/V1/EventController.php
 // public event catalog by slug, admin writes by id
 class EventController extends Controller
 {
@@ -20,12 +19,12 @@ class EventController extends Controller
     {
         $events = Event::query()
             ->with(['venue', 'artists', 'ticketCategories'])
-            ->when($request->filled('search'), fn (Builder $query) => $query->where('name', 'ilike', '%'.$request->string('search')->toString().'%'))
+            ->when($request->filled('search'), fn (Builder $query) => $query->where('title', 'ilike', '%'.$request->string('search')->toString().'%'))
             ->when($request->filled('venue_id'), fn (Builder $query) => $query->where('venue_id', $request->integer('venue_id')))
             ->when($request->boolean('upcoming'), fn (Builder $query) => $query->upcoming())
+            ->published()
             ->orderBy('start_date')
-            ->paginate(min($request->integer('per_page', 15), 100))
-            ->published();
+            ->paginate(min($request->integer('per_page', 15), 100));
 
         return ApiResponse::success('Daftar event.', ApiResponse::paginated($events));
     }

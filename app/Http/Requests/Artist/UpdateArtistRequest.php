@@ -3,7 +3,6 @@
 namespace App\Http\Requests\Artist;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class UpdateArtistRequest extends FormRequest
 {
@@ -23,7 +22,6 @@ class UpdateArtistRequest extends FormRequest
 
         return [
             'name' => ['sometimes', 'required', 'string', 'max:255'],
-            'slug' => ['sometimes', 'required', 'string', 'max:255', 'alpha_dash', Rule::unique('artists', 'slug')->ignore($artist)],
             'bio' => ['nullable', 'string'],
             'photo' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];

@@ -28,7 +28,7 @@
                             <p class="text-micro text-gray">{{ auth()->user()->isAdmin() ? $order->user->email : $order->user->maskedEmail() }}</p>
                         </td>
                         <td class="hidden px-4 py-3 text-gray lg:table-cell lg:px-6">
-                            {{ $order->items->map(fn ($item) => $item->ticketCategory->name.' x'.$item->quantity)->join(', ') }}
+                            {{ $order->items->map(fn ($item) => $item->ticketCategory->category_name.' x'.$item->quantity)->join(', ') }}
                         </td>
                         <td class="num whitespace-nowrap px-4 py-3 text-white lg:px-6">{{ \App\Support\Formatters::rupiah($order->total_amount) }}</td>
                         <td class="px-4 py-3 lg:px-6"><x-status-badge :status="$order->status" /></td>

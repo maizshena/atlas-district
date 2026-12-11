@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\Web;
 
+use App\Enums\EventStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Event;
-use App\Enums\EventStatus;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-// app/Http/Controllers/Web/EventController.php
 // public homepage list and event detail page
 class EventController extends Controller
 {

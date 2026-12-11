@@ -19,7 +19,6 @@ enum OrderStatus: string
         };
     }
 
-    // app/Enums/OrderStatus.php nama tone tema dan ikon per status untuk badge
     public function tone(): string
     {
         return match ($this) {

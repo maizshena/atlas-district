@@ -29,7 +29,6 @@
                                 </span>
                                 <div class="min-w-0">
                                     <p class="font-semibold text-white">{{ $artist->name }}</p>
-                                    <p class="truncate text-micro text-gray">{{ $artist->slug }}</p>
                                 </div>
                             </div>
                         </td>

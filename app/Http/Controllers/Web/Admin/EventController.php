@@ -15,7 +15,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
-// app/Http/Controllers/Web/Admin/EventController.php halaman event untuk admin dan organizer dengan scope kepemilikan
 class EventController extends Controller
 {
     public function index(Request $request): View

@@ -16,7 +16,6 @@ class StoreEventRequest extends FormRequest
     {
         $rules = [
             'venue_id' => ['required', 'integer', 'exists:venues,id'],
-            'name' => ['required', 'string', 'max:255'],
             'title' => ['required', 'string', 'max:255'],
             'slug' => ['required', 'string', 'max:255', 'alpha_dash', 'unique:events,slug'],
             'description' => ['required', 'string'],

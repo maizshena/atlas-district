@@ -2,15 +2,14 @@
 
 namespace App\Services;
 
-use App\Models\User;
 use App\Enums\UserRole;
+use App\Models\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
-// app/Services/AuthService.php
 // registration and credential checks shared by api and web controllers
 class AuthService
 {

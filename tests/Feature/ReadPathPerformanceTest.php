@@ -73,8 +73,8 @@ class ReadPathPerformanceTest extends TestCase
 
     public function test_event_search_is_case_insensitive_and_treats_wildcards_literally(): void
     {
-        Event::factory()->create(['name' => 'Alpha Fest']);
-        Event::factory()->create(['name' => 'Beta Night']);
+        Event::factory()->create(['title' => 'Alpha Fest']);
+        Event::factory()->create(['title' => 'Beta Night']);
 
         $this->assertSame(1, Event::query()->search('alpha')->count());
         $this->assertSame(0, Event::query()->search('%')->count());

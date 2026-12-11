@@ -11,7 +11,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-// app/Http/Controllers/Web/OrderController.php
 // customer order pages, same services as the api
 class OrderController extends Controller
 {

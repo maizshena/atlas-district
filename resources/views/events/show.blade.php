@@ -22,7 +22,7 @@
         </x-events.fact-tile>
 
         <x-events.fact-tile label="Lokasi" icon="pin" :value="$event->venue->name">
-            {{ $event->venue->address }}, {{ $event->venue->city }}
+            {{ $event->venue->location }}
         </x-events.fact-tile>
 
         <x-bento.tile span="2x1" tone="blue">

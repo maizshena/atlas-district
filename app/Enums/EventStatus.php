@@ -2,7 +2,6 @@
 
 namespace App\Enums;
 
-// app/Enums/EventStatus.php status tayang event untuk alur review admin
 enum EventStatus: string
 {
     case PendingReview = 'PENDING_REVIEW';

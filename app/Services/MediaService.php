@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
-// app/Services/MediaService.php
 // uploads images to cloudinary and resolves public ids for deletion
 class MediaService
 {

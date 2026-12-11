@@ -1,6 +1,5 @@
 <?php
 
-// app/Models/Otp.php
 // used for email verification code and expiry check
 
 namespace App\Models;

@@ -101,8 +101,8 @@ class OrganizerScopedAccessTest extends TestCase
 
         $this->actingAs($organizer)->get(route('admin.gate'))
             ->assertOk()
-            ->assertSee($own->name)
-            ->assertDontSee($foreign->name);
+            ->assertSee($own->title)
+            ->assertDontSee($foreign->title);
     }
 
     public function test_customer_cannot_open_orders_or_gate(): void

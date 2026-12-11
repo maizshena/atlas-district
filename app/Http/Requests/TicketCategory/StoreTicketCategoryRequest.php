@@ -15,13 +15,12 @@ class StoreTicketCategoryRequest extends FormRequest
     {
         return [
             'event_id' => ['required', 'integer', 'exists:events,id'],
-            'name' => ['required', 'string', 'max:255'],
+            'category_name' => ['required', 'string', 'max:255'],
             'price' => ['required', 'integer', 'min:0'],
             'quota' => ['required', 'integer', 'min:1'],
         ];
     }
 
-    // app/Http/Requests/TicketCategory/StoreTicketCategoryRequest.php
     // web nested route carries event id in the path
     protected function prepareForValidation(): void
     {

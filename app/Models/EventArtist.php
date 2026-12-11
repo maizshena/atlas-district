@@ -1,6 +1,5 @@
 <?php
 
-// app/Models/EventArtist.php
 // used for pivot model between events and artists
 
 namespace App\Models;

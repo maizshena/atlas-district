@@ -9,7 +9,6 @@ use App\Models\OrderItem;
 use App\Models\Ticket;
 use Illuminate\Support\Facades\Cache;
 
-// app/Services/DashboardStatsService.php angka dashboard admin dengan cache singkat
 class DashboardStatsService
 {
     public const CACHE_KEY = 'admin.dashboard.summary';

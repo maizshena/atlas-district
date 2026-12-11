@@ -11,7 +11,6 @@ use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-// app/Http/Controllers/Api/V1/OrderController.php
 // customer orders, ownership enforced with a scoped query
 class OrderController extends Controller
 {

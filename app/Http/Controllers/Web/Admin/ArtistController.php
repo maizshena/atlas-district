@@ -11,7 +11,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-// app/Http/Controllers/Web/Admin/ArtistController.php
 // admin crud pages for artists
 class ArtistController extends Controller
 {

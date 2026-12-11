@@ -2,11 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Enums\EventStatus;
+use App\Models\User;
 use App\Models\Venue;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
-use App\Enums\EventStatus;
-use App\Models\User;
 
 /**
  * @extends Factory<Event>
@@ -21,7 +21,6 @@ class EventFactory extends Factory
         return [
             'venue_id' => Venue::factory(),
             'title' => $name,
-            'name' => $name,
             'slug' => Str::slug($name).'-'.Str::lower(Str::random(5)),
             'description' => fake()->paragraph(),
             'start_date' => $start,

@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\Artist;
 
-// app/Services/ArtistService.php
 // crud for artists with cloudinary photo handling
 class ArtistService
 {
